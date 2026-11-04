@@ -1,73 +1,73 @@
 <section id="react-hooks">
 
-	<section>
-		<h2>React Hooks</h2>
-		<ol>
-			<li>
-				<a href="#/usestate">useState()</a>
-			</li>
-			<li>
-				<a href="#/useeffet">useEffect()</a>
-			</li>
-			<li>
-				<a href="#/usecontext">useContext()</a>
-			</li>
-			<li>
-				<a href="#/usereducer">useReducer()</a>
-			</li>
-			<li>
-				<a href="#/other-hooks">Autres hooks</a>
-			</li>
-			<li>
-				<a href="#/custom-hooks">Custom Hooks</a>
-			</li>
-		</ol>
-	</section>
+    <section>
+        <h2>React Hooks</h2>
+        <ol>
+            <li>
+                <a href="#/usestate">useState()</a>
+            </li>
+            <li>
+                <a href="#/useeffect">useEffect()</a>
+            </li>
+            <li>
+                <a href="#/usecontext">useContext()</a>
+            </li>
+            <li>
+                <a href="#/usereducer">useReducer()</a>
+            </li>
+            <li>
+                <a href="#/other-hooks">Autres hooks</a>
+            </li>
+            <li>
+                <a href="#/custom-hooks">Custom Hooks</a>
+            </li>
+        </ol>
+    </section>
 
-	<section>
-		<h3>React Conf 2018</h3>
-		<iframe width="560" height="315" src="https://www.youtube.com/embed/dpw9EHDh2bM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-	</section>
+    <section>
+        <h3>React Conf 2018</h3>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/dpw9EHDh2bM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </section>
 
-	<section>
-		<h3>Problématique</h3>
-		<ol>
-			<li>Ré-utilisation des composants complexe (Wrapping Hell)</li>
-			<li>"Gros" composants difficiles à maintenir (code réparti dans componentDidMount et componentWillUnmount par exemple)</li>
-			<li>Utilisation des classes pour utiliser le state et les lifecycles</li>
-		</ol>
-	</section>
+    <section>
+        <h3>Problématique</h3>
+        <ol>
+            <li>Ré-utilisation des composants complexe (Wrapping Hell)</li>
+            <li>"Gros" composants difficiles à maintenir (code réparti dans componentDidMount et componentWillUnmount par exemple)</li>
+            <li>Utilisation des classes pour utiliser le state et les lifecycles</li>
+        </ol>
+    </section>
 
-	<section>
-		<h3>Solution</h3>
-		<p>Afin de permettre la gestion du state et des lifecycles et simplifier l'organisation du code source, les développeurs de React ont introduit en 2018 le système de hooks.</p>
-		<blockquote>
-			<p>Hooks are functions that let you “hook into” React state and lifecycle features from function components.</p>
-		</blockquote>
-		<p>Les hooks ne <strong>remplacent pas</strong> l'ancienne syntaxe. Il est possible de créer dans une même application des composants sous forme de classes et d'autres sous forme de fonctions.</p>
-		<p>Cependant, il n'est pas possible d'utiliser des hooks dans des classes.</p>
-	</section>
+    <section>
+        <h3>Solution</h3>
+        <p>Afin de permettre la gestion du state et des lifecycles et simplifier l'organisation du code source, les développeurs de React ont présenté fin 2018 le système de hooks, disponible depuis <strong>React 16.8</strong> (février 2019).</p>
+        <blockquote>
+            <p>Hooks are functions that let you “hook into” React state and lifecycle features from function components.</p>
+        </blockquote>
+        <p>Les hooks ne <strong>remplacent pas</strong> l'ancienne syntaxe. Il est possible de créer dans une même application des composants sous forme de classes et d'autres sous forme de fonctions.</p>
+        <p>Cependant, il n'est pas possible d'utiliser des hooks dans des classes.</p>
+    </section>
 
-	<section>
-		<h3>Généralités</h3>
-		<p>Les hooks sont des <mark>fonctions</mark> qui permettent de "brancher" des fonctionnalités de React dans des composants fonctionnels.</p>
-		<p>Les hooks sont des fonctions qui commencent par <mark>use</mark> (useEffect, useState, useContext, ...).</p>
-		<p>Il est possible de <mark>créer ses propres hooks</mark>.</p>
-		<p>Un hook doit être <mark>appelé au plus haut niveau</mark> d'une fonction React. Le code ci-dessous ne fonctionnera pas :</p>
+    <section>
+        <h3>Généralités</h3>
+        <p>Les hooks sont des <mark>fonctions</mark> qui permettent de "brancher" des fonctionnalités de React dans des composants fonctionnels.</p>
+        <p>Les hooks sont des fonctions qui commencent par <mark>use</mark> (useEffect, useState, useContext, ...).</p>
+        <p>Il est possible de <mark>créer ses propres hooks</mark>.</p>
+        <p>Un hook doit être <mark>appelé au plus haut niveau</mark> d'un composant ou d'un hook. Le code ci-dessous ne fonctionnera pas :</p>
 <pre><code class="language-jsx">if (condition) {
-	useEffect(() => console.log('useEffect!'));
+    useEffect(() => console.log('useEffect!'));
 }</code></pre>
-		<footer>
-			<a href="https://react.dev/warnings/invalid-hook-call-warning" class="info">Rules of Hooks</a>
-		</footer>
-	</section>
+        <footer>
+            <a href="https://react.dev/reference/rules/rules-of-hooks" target="_blank" class="info">Rules of Hooks</a>
+        </footer>
+    </section>
 
-	<section id="usestate" class="fullwidth">
-		<h3>useState</h3>
-		<p>Le hook <code class="language-javascript">useState()</code> permet de gérer le state local d'un composant dans une fonction.</p>
-		<article class="container">
-			<div class="col" style="overflow: auto">
-<pre class="line-numbers"><code class="language-jsx">import React, { Component } from "react";
+    <section id="usestate" class="fullwidth">
+        <h3>useState</h3>
+        <p>Le hook <code class="language-javascript">useState()</code> permet de gérer le state local d'un composant dans une fonction.</p>
+        <article class="container">
+            <div class="col" style="overflow: auto">
+<pre class="line-numbers"><code class="language-jsx">import { Component } from "react";
 
 export default class Greeting extends Component {
     constructor(props) {
@@ -75,294 +75,336 @@ export default class Greeting extends Component {
         this.state = { firstname: 'John' };
     }
 
-	handleChange(event) {
-		this.setState({[event.target.name]: event.target.value});
-	}
+    handleChange(event) {
+        this.setState({[event.target.name]: event.target.value});
+    }
 
     render() {
         return (
-			&lt;input name='firstname' value={this.state.firstname} onChange={event => this.handleChange(event)} /&gt;
-		)
+            &lt;input name='firstname' value={this.state.firstname} onChange={event => this.handleChange(event)} /&gt;
+        )
     }
 }</code></pre>
-			</div>
-			<div class="col" style="overflow: auto">
-<pre class="line-numbers" data-line="4"><code class="language-jsx">import React, { useState } from "react";
+            </div>
+            <div class="col" style="overflow: auto">
+<pre class="line-numbers" data-line="4"><code class="language-jsx">import { useState } from "react";
 
 export default function Greeting(props) {
-	const [firstname, setFirstname] = useState('John');
+    const [firstname, setFirstname] = useState('John');
 
-	return (
-		&lt;input
-			value={firstname}
-			onChange={event => setFirstname(event.target.value)}
-		/&gt;
-	);
+    return (
+        &lt;input
+            value={firstname}
+            onChange={event => setFirstname(event.target.value)}
+        /&gt;
+    );
 }</code></pre>
-			</div>
-		</article>
-		<footer>
-			<a href="https://react.dev/reference/react/useState" target="_blank" class="info">useState()</a>
-		</footer>
-	</section>
+            </div>
+        </article>
+        <footer>
+            <a href="https://react.dev/reference/react/useState" target="_blank" class="info">useState()</a>
+        </footer>
+    </section>
 
-	<section>
-		<h3>useState - Immutable</h3>
-		<p>Le state ne doit <mark>jamais être modifié directement</mark>. Il est obligatoire de passer par la <mark>fonction de modification</mark> du state.</p>
-		<p>Il est possible de modifier le state plusieurs fois dans une fonction :</p>
-		<pre class="line-numbers"><code class="language-javascript">const [count, setCount] = useState(0);
+    <section>
+        <h3>useState - Immutable</h3>
+        <p>Le state ne doit <mark>jamais être modifié directement</mark>. Il est obligatoire de passer par la <mark>fonction de modification</mark> du state.</p>
+        <p>Il est possible de modifier le state plusieurs fois dans une fonction :</p>
+        <pre class="line-numbers"><code class="language-javascript">const [count, setCount] = useState(0);
 
 function increment() {
-	setCount(count + 1);
-	setCount(count + 1);
+    setCount(count + 1); // setCount(0 + 1)
+    setCount(count + 1); // setCount(0 + 1)
 }</code></pre>
-		<p>Cependant, la valeur de <code class="language-javascript">count</code> ne sera pas incrémentée de 2, mais de 1 car <code class="language-javascript">setCount()</code> est asynchrone.</p>
-		<p>Il est possible de passer une fonction à <code class="language-javascript">setCount()</code> pour obtenir le résultat attendu :</p>
-		<pre class="line-numbers"><code class="language-javascript">function increment() {
-	setCount(prevCount => prevCount + 1);
-	setCount(prevCount => prevCount + 1);
+        <p>Cependant, <code class="language-javascript">count</code> ne sera incrémenté que de 1 : pendant tout le rendu en cours, <code class="language-javascript">count</code> garde la même valeur (un <mark>instantané</mark> du state). La nouvelle valeur ne sera visible qu'au rendu suivant.</p>
+        <p>Il est possible de passer une fonction à <code class="language-javascript">setCount()</code> pour partir de la valeur la plus récente :</p>
+        <pre class="line-numbers"><code class="language-javascript">function increment() {
+    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + 1);
 }</code></pre>
-	</section>
+        <footer>
+            <a href="https://react.dev/learn/state-as-a-snapshot" target="_blank" class="info">State as a Snapshot</a>
+        </footer>
+    </section>
 
-	<section>
-		<h3>useState - Objet</h3>
-		<p>Il est possible de modifier un objet dans le state en utilisant le spread operator :</p>
-		<pre class="line-numbers" data-line="4"><code class="language-javascript">const [form, setForm] = useState({ firstname: '', lastname: '' });
+    <section>
+        <h3>useState - Objet</h3>
+        <p>Il est possible de modifier un objet dans le state en utilisant le spread operator :</p>
+        <pre class="line-numbers" data-line="4"><code class="language-javascript">const [form, setForm] = useState({ firstname: '', lastname: '' });
 
 function handleChange(event) {
-	setForm({ ...form, [event.target.name]: event.target.value });
+    setForm({ ...form, [event.target.name]: event.target.value });
 }</code></pre>
-		<p>Il est également possible de modifier un objet sans passer par une fonction en utilisant la librairie <a href="https://immerjs.github.io/immer/" target="_blank">Immer.js</a> :</p>
+        <p>Il est également possible de modifier un objet sans passer par une fonction en utilisant la librairie <a href="https://immerjs.github.io/immer/" target="_blank">Immer.js</a> :</p>
 <pre class="line-numbers" data-line="6"><code class="language-javascript">import { useImmer } from 'use-immer';
 
 const [form, setForm] = useImmer({ firstname: '', lastname: '' });
 
 function handleFirstnameChange(event) {
-	setForm(draft => {draft.firstname = event.target.value});
+    setForm(draft => { draft.firstname = event.target.value });
 }</code></pre>
-		<footer>
-			<a href="https://react.dev/learn/updating-objects-in-state" target="_blank" class="info">Updating Objects in State</a>
-		</footer>
+        <footer>
+            <a href="https://react.dev/learn/updating-objects-in-state" target="_blank" class="info">Updating Objects in State</a>
+        </footer>
+    </section>
 
-	</section>
-
-	<section>
-		<h3>useState - Tableau</h3>
-		<p>Il est possible de modifier un tableau dans le state en utilisant le spread operator :</p>
-		<pre class="line-numbers"><code class="language-javascript">const [items, setItems] = useState([]);
+    <section>
+        <h3>useState - Tableau</h3>
+        <p>Il est possible de modifier un tableau dans le state en utilisant le spread operator :</p>
+        <pre class="line-numbers"><code class="language-javascript">const [items, setItems] = useState([]);
 
 function addItem() {
-	setItems([...items, 'item']);
+    setItems([...items, 'item']);
 }</code></pre>
-		<p>Il est également possible de modifier un tableau sans passer par une fonction en utilisant la librairie <a href="https://immerjs.github.io/immer/" target="_blank">Immer.js</a>.</p>
-		<footer>
-			<a href="https://react.dev/learn/updating-arrays-in-state" target="_blank" class="info">Updating Arrays in State</a>
-		</footer>
-	</section>
+        <p>Il est également possible de modifier un tableau sans passer par une fonction en utilisant la librairie <a href="https://immerjs.github.io/immer/" target="_blank">Immer.js</a>.</p>
+        <footer>
+            <a href="https://react.dev/learn/updating-arrays-in-state" target="_blank" class="info">Updating Arrays in State</a>
+        </footer>
+    </section>
 
-	<section id="useeffect">
-		<h3>useEffect()</h3>
-		<p>Le hook <code class="language-javascript">useEffect()</code> permet de synchroniser un composant avec un système externe (API, DOM, ...).</p>
-		<p>Il peut être utilisé pour...</p>
-		<ul>
-			<li>Charger des données en asynchrone</li>
-			<li>Mettre en place un timer</li>
-			<li>Se connecter à un websocket</li>
-			<li>...</li>
-		</ul>
-	</section>
+    <section id="useeffect">
+        <h3>useEffect()</h3>
+        <p>Le hook <code class="language-javascript">useEffect()</code> permet de synchroniser un composant avec un système externe (API, DOM, ...).</p>
+        <p>Il peut être utilisé pour...</p>
+        <ul>
+            <li>Charger des données en asynchrone</li>
+            <li>Mettre en place un timer</li>
+            <li>Se connecter à un websocket</li>
+            <li>...</li>
+        </ul>
+    </section>
 
-	<section>
-		<h3>useEffect()</h3>
-		<p>Le hook <code class="language-javascript">useEffect()</code> prend en paramètre une fonction ainsi qu'un tableau de dépendances.</p>
-		<p>La fonction est exécutée à chaque rendu du composant, sauf si les dépendances n'ont pas changé.</p>
-		<p>Dans l'exemple ci-dessous le code est exécuté à chaque modification de <code class="language-javascript">count</code> :</p>
-		<pre class="line-numbers"><code class="language-javascript">useEffect(() => {
-	document.title = `Vous avez cliqué ${count} fois`;
+    <section>
+        <h3>useEffect()</h3>
+        <p>Le hook <code class="language-javascript">useEffect()</code> prend en paramètre une fonction ainsi qu'un tableau de dépendances.</p>
+        <p>La fonction est exécutée après le rendu du composant, puis à nouveau à chaque rendu où une dépendance a changé.</p>
+        <p>Dans l'exemple ci-dessous le code est exécuté à chaque modification de <code class="language-javascript">count</code> :</p>
+        <pre class="line-numbers"><code class="language-javascript">useEffect(() => {
+    document.title = `Vous avez cliqué ${count} fois`;
 }, [count]);</code></pre>
-		<p>Si le tableau de dépendances est vide, la fonction est exécutée une seule fois après le premier rendu du composant.</p>
-	</section>
+        <p>Si le tableau de dépendances est vide, la fonction est exécutée une seule fois après le premier rendu du composant.</p>
+        <footer>
+            <a href="https://react.dev/reference/react/useEffect" target="_blank" class="info">useEffect()</a>
+        </footer>
+    </section>
 
-	<section>
-		<h3>useEffect() - Nettoyer un effet</h3>
-		<p>Il est possible de retourner une fonction dans <code class="language-javascript">useEffect()</code> pour <mark>nettoyer</mark> les effets :</p>
-		<pre class="line-numbers"><code class="language-javascript">useEffect(() => {
-	const timer = setInterval(() => console.log('useEffect!'), 1000);
-	return () => clearInterval(timer);
+    <section>
+        <h3>useEffect() - Nettoyer un effet</h3>
+        <p>Il est possible de retourner une fonction dans <code class="language-javascript">useEffect()</code> pour <mark>nettoyer</mark> les effets :</p>
+        <pre class="line-numbers"><code class="language-javascript">useEffect(() => {
+    const timer = setInterval(() => console.log('useEffect!'), 1000);
+    return () => clearInterval(timer);
 }, []);</code></pre>
-		<p>La fonction retournée est exécutée avant chaque exécution de la fonction passée en premier paramètre ou lors de la destruction du composant.</p>
-		<p>Cela permet de nettoyer les effets (fermer une connexion, annuler un timer, ...).</p>
-		<footer>
-			<a href="https://www.zipy.ai/blog/understanding-react-useeffect-cleanup-function" class="info">Understanding React useEffect Cleanup Function</a>
-		</footer>
-	</section>
+        <p>La fonction retournée est exécutée avant chaque nouvelle exécution de l'effet et lors de la destruction du composant.</p>
+        <p>Cela permet de nettoyer les effets (fermer une connexion, annuler un timer, ...).</p>
+        <footer>
+            <a href="https://react.dev/learn/synchronizing-with-effects#step-3-add-cleanup-if-needed" target="_blank" class="info">Synchronizing with Effects - Cleanup</a>
+        </footer>
+    </section>
 
-	<section>
-		<h3>useEffect() - Fetch</h3>
-		<p>Une utilisation courante de <code class="language-javascript">useEffect()</code> est le chargement de données provenant d'une API :</p>
-		<pre class="line-numbers"><code class="language-javascript">import React, { useState, useEffect } from "react";
+    <section>
+        <h3>useEffect() - Fetch</h3>
+        <p>Une utilisation courante de <code class="language-javascript">useEffect()</code> est le chargement de données provenant d'une API :</p>
+        <pre class="line-numbers" data-line="8"><code class="language-jsx">const [product, setProduct] = useState(null);
+const [error, setError] = useState(null);
 
-export default function Greeting(props) {
-	const [data, setData] = useState(null);
+useEffect(() => {
+    fetch(`https://api.example.com/products/${productId}`)
+        .then(response => response.json())
+        .then(data => setProduct(data))
+        .catch(error => setError(error));
+}, [productId]);
 
-	useEffect(() => {
-		fetch('https://api.example.com/data')
-			.then(response => response.json())
-			.then(data => setData(data));
-	}, []);
+if (error) return &lt;p&gt;Erreur : {error.message}&lt;/p&gt;;
+return product ? &lt;h1&gt;{product.name}&lt;/h1&gt; : &lt;p&gt;Loading...&lt;/p&gt;;</code></pre>
+        <footer>
+            <a href="https://react.dev/learn/synchronizing-with-effects#fetching-data" target="_blank" class="info">Fetching data</a>
+        </footer>
+    </section>
 
-	return (
-		&lt;div&gt;
-			{data ? &lt;pre&gt;{JSON.stringify(data, null, 2)}&lt;/pre&gt; : 'Loading...'}
-		&lt;/div&gt;
-	);
-}</code></pre>
-		<p>Le code ci-dessus charge des données en asynchrone lors du premier rendu du composant.</p>
-	</section>
+    <section>
+        <h3>useEffect() - Fetch</h3>
+        <ul>
+            <li>Le <code class="language-javascript">catch()</code> permet d'<mark>afficher une erreur</mark> si la requête échoue.</li>
+            <li>Grâce au tableau de dépendances, les données sont <mark>rechargées à chaque changement</mark> de <code>productId</code>.</li>
+            <li>
+                En développement, le mode <strong>StrictMode</strong> monte, démonte puis remonte chaque composant :
+                l'effet est donc <mark>exécuté deux fois</mark> et la requête envoyée deux fois. C'est volontaire et n'arrive pas en production.
+            </li>
+        </ul>
+        <footer>
+            <a href="https://react.dev/learn/synchronizing-with-effects#how-to-handle-the-effect-firing-twice-in-development" target="_blank" class="info">How to handle the Effect firing twice in development?</a>
+        </footer>
+    </section>
 
-	<section id="usecontext">
-		<h3>useContext()</h3>
-		<p>Le hook <code class="language-javascript">useContext()</code> permet de récupérer le contexte d'un composant parent.</p>
-		<p>Il est souvent utilisé pour récupérer des valeurs globales (thème, langue, ...).</p>
-		<p>Ce hook permet d'éviter le <mark>passage de props</mark> à travers plusieurs niveaux de composants.</p>
-		<figure>
-			<img src="assets/images/data-flow.gif" alt="Data Flow">
-			<figcaption>React Data Flow</figcaption>
-		</figure>
-	</section>
+    <section id="usecontext">
+        <h3>useContext()</h3>
+        <p>Le hook <code class="language-javascript">useContext()</code> permet de récupérer le contexte d'un composant parent.</p>
+        <p>Il est souvent utilisé pour récupérer des valeurs globales (thème, langue, ...).</p>
+        <p>Ce hook permet d'éviter le <mark>passage de props</mark> à travers plusieurs niveaux de composants.</p>
+        <figure>
+            <img src="assets/images/data-flow.gif" alt="Data Flow">
+            <figcaption>React Data Flow</figcaption>
+        </figure>
+    </section>
 
-	<section>
-		<h3>useContext()</h3>
-		<p>Le hook <code class="language-javascript">useContext()</code> prend en paramètre un contexte créé avec <code class="language-javascript">createContext()</code>.</p>
-		<p>Il retourne la valeur actuelle du contexte.</p>
-		<p>Il est possible de passer un contexte par défaut pour éviter les erreurs :</p>
-		<pre class="line-numbers"><code class="language-jsx">// ThemeContext.js
+    <section>
+        <h3>useContext()</h3>
+        <p>Le hook <code class="language-javascript">useContext()</code> prend en paramètre un contexte créé avec <code class="language-javascript">createContext()</code>.</p>
+        <p>Il retourne la valeur actuelle du contexte.</p>
+        <p>Il est possible de passer un contexte par défaut pour éviter les erreurs :</p>
+        <pre class="line-numbers"><code class="language-jsx">// ThemeContext.js
 import { createContext } from 'react';
 
 export const ThemeContext = createContext('light');</code></pre>
-		<pre class="line-numbers"><code class="language-jsx">// ThemedButton.js
+        <pre class="line-numbers"><code class="language-jsx">// ThemedButton.js
 import { useContext } from 'react';
 import { ThemeContext } from './ThemeContext.js';
 
 function ThemedButton() {
-	const theme = useContext(ThemeContext);
-	return &lt;button className={theme} /&gt;;
+    const theme = useContext(ThemeContext);
+    return &lt;button className={theme} /&gt;;
 }</code></pre>
-	</section>
+    </section>
 
-	<section>
-		<h3>useContext()</h3>
-		<p>Il est ensuite possible de définir un context provider pour l'ensemble de l'application :</p>
-		<pre class="line-numbers"><code class="language-jsx">// App.js
+    <section>
+        <h3>useContext()</h3>
+        <p>Il est ensuite possible de fournir une valeur au contexte pour l'ensemble de l'application :</p>
+        <pre class="line-numbers"><code class="language-jsx">// App.js
 import { ThemeContext } from './ThemeContext.js';
 
 function App() {
-	return (
-		&lt;ThemeContext.Provider value="dark"&gt;
-			&lt;ThemedButton /&gt;
-		&lt;/ThemeContext.Provider&gt;
-	);
+    return (
+        &lt;ThemeContext value="dark"&gt;
+            &lt;ThemedButton /&gt;
+        &lt;/ThemeContext&gt;
+    );
 }</code></pre>
-		<p>Le composant <code class="language-javascript">ThemedButton</code> récupère la valeur du contexte <code class="language-javascript">ThemeContext</code> sans passer par des props.</p>
-	</section>
+        <p>Le composant <code class="language-javascript">ThemedButton</code> récupère la valeur du contexte <code class="language-javascript">ThemeContext</code> sans passer par des props.</p>
+        <footer>
+            <a href="https://react.dev/reference/react/createContext#provider" target="_blank" class="info">Avant React 19 : <code>&lt;ThemeContext.Provider value="dark"&gt;</code></a>
+        </footer>
+    </section>
 
-	<section id="usereducer">
-		<h3>useReducer()</h3>
-		<p>Un composant contenant un state complexe peut devenir difficile à maintenir.</p>
-		<p>Le hook <code class="language-jsx">useReducer()</code> permet d'extraire les mises à jour du state afin de séparer le composant des modifications du state.</p>
-	</section>
+    <section id="usereducer">
+        <h3>useReducer()</h3>
+        <p>Un composant contenant un state complexe peut devenir difficile à maintenir.</p>
+        <p>Le hook <code class="language-jsx">useReducer()</code> permet d'extraire les mises à jour du state afin de séparer le composant des modifications du state.</p>
+    </section>
 
-	<section>
-		<h3>useReducer()</h3>
-		<p>Le hook <code class="language-javascript">useReducer()</code> prend en paramètre une <mark>fonction de réduction et un état initial</mark>.</p>
-		<pre><code class="language-jsx">const [persons, dispatch] = useReducer(personsReducer, initialPersons);</code></pre>
-		<p>Il retourne l'<mark>état actuel et une fonction de dispatch </mark>pour envoyer des actions à la fonction de réduction.</p>
-		<pre><code class="language-jsx">dispatch({ type: 'added', person: person });</code></pre>
-		<footer>
-			<a href="https://react.dev/learn/extracting-state-logic-into-a-reducer" target="_blank" class="info">Extracting State Logic into a Reducer</a>
-		</footer>
-	</section>
+    <section>
+        <h3>useReducer()</h3>
+        <p>Le hook <code class="language-javascript">useReducer()</code> prend en paramètre une <mark>fonction de réduction et un état initial</mark>.</p>
+        <pre><code class="language-jsx">const [persons, dispatch] = useReducer(personsReducer, initialPersons);</code></pre>
+        <p>Il retourne l'<mark>état actuel et une fonction de dispatch</mark> pour envoyer des actions à la fonction de réduction.</p>
+        <pre><code class="language-jsx">dispatch({ type: 'added', person: person });</code></pre>
+        <footer>
+            <a href="https://react.dev/learn/extracting-state-logic-into-a-reducer" target="_blank" class="info">Extracting State Logic into a Reducer</a>
+        </footer>
+    </section>
 
-	<section>
-		<h3>useReducer()</h3>
-		<p>La <mark>fonction de réduction</mark> prend en paramètre l'<mark>état actuel et une action</mark> et retourne le nouvel état.</p>
-		<pre><code class="language-javascript">export function personsReducer(state, action) {
-	switch (action.type) {
-		case 'added':
-			return [...state, action.person];
-		case 'removed':
-			return state.filter(person => person.id !== action.id);
-		default: {
-      		throw Error('Unknown action: ' + action.type);
-    	}
-	}
+    <section>
+        <h3>useReducer()</h3>
+        <p>La <mark>fonction de réduction</mark> prend en paramètre l'<mark>état actuel et une action</mark> et retourne le nouvel état.</p>
+        <pre><code class="language-javascript">export function personsReducer(state, action) {
+    switch (action.type) {
+        case 'added':
+            return [...state, action.person];
+        case 'removed':
+            return state.filter(person => person.id !== action.id);
+        default: {
+            throw Error('Unknown action: ' + action.type);
+        }
+    }
 }</code></pre>
-		<footer>
-			<a href="https://react.dev/learn/extracting-state-logic-into-a-reducer" target="_blank" class="info">Extracting State Logic into a Reducer</a>
-		</footer>
-	</section>
+        <footer>
+            <a href="https://react.dev/learn/extracting-state-logic-into-a-reducer" target="_blank" class="info">Extracting State Logic into a Reducer</a>
+        </footer>
+    </section>
 
-	<section>
-		<h3>useReducer()</h3>
-		<p>Il est possible de combiner <code class="language-javascript">useReducer()</code> et <code class="language-javascript">useContext()</code> pour gérer l'état d'une application complexe.</p>
-		<p>Pour cela, il peut être pratique de créer un composant qui sera chargé de fournir les données et les actions :</p>
-		<pre><code class="language-jsx">export function PersonsProvider({ children }) {
-	const [persons, dispatch] = useReducer(personsReducer, initialPersons);
+    <section>
+        <h3>useReducer()</h3>
+        <p>Il est possible de combiner <code class="language-javascript">useReducer()</code> et <code class="language-javascript">useContext()</code> pour gérer l'état d'une application complexe.</p>
+        <p>Pour cela, il peut être pratique de créer un composant qui sera chargé de fournir les données et les actions :</p>
+        <pre><code class="language-jsx">export function PersonsProvider({ children }) {
+    const [persons, dispatch] = useReducer(personsReducer, initialPersons);
 
-	return (
-		&lt;PersonsContext.Provider value={persons}&gt;
-			&lt;PersonsDispatchContext.Provider value={dispatch}&gt;
-				{children}
-			&lt;/PersonsDispatchContext.Provider&gt;
-		&lt;/PersonsContext.Provider&gt;
-	);
+    return (
+        &lt;PersonsContext value={persons}&gt;
+            &lt;PersonsDispatchContext value={dispatch}&gt;
+                {children}
+            &lt;/PersonsDispatchContext&gt;
+        &lt;/PersonsContext&gt;
+    );
 }</code></pre>
-		<p>Il faudra ensuite encapsuler l'application dans ce composant puis utiliser <code class="language-javascript">useContext()</code> pour récupérer les données et les actions.</p>
-		<footer>
-			<a href="https://react.dev/learn/scaling-up-with-reducer-and-context" target="_blank" class="info">Scaling Up with Reducer and Context</a>
-		</footer>
-	</section>
+        <p>Il faudra ensuite encapsuler l'application dans ce composant puis utiliser <code class="language-javascript">useContext()</code> pour récupérer les données et les actions.</p>
+        <footer>
+            <a href="https://react.dev/learn/scaling-up-with-reducer-and-context" target="_blank" class="info">Scaling Up with Reducer and Context</a>
+        </footer>
+    </section>
 
-	<section id="other-hooks">
-		<h3>Autres hooks</h3>
-		<p>Il existe d'autres hooks qui permettent de gérer des fonctionnalités spécifiques :</p>
-		<ul>
-			<li><code class="language-javascript">useCallback()</code> - Mémorise une fonction pour éviter les recréations inutiles</li>
-			<li><code class="language-javascript">useMemo()</code> - Mémorise une valeur calculée pour éviter les recalculs inutiles</li>
-			<li><code class="language-javascript">useRef()</code> - Crée une référence mutable</li>
-			<li><code class="language-javascript">useLayoutEffect()</code> - Synchronise le DOM avec le state</li>
-			<li><code class="language-javascript">useImperativeHandle()</code> - Personnalise la valeur renvoyée par <code class="language-javascript">ref</code></li>
-			<li><code class="language-javascript">useDebugValue()</code> - Affiche une étiquette pour les hooks personnalisés dans React DevTools</li>
-		</ul>
-		<footer>
-			<a href="https://react.dev/reference/react/hooks" class="info">React Hooks</a>
-		</footer>
-	</section>
+    <section id="other-hooks">
+        <h3>Autres hooks</h3>
+        <p>Il existe d'autres hooks qui permettent de gérer des fonctionnalités spécifiques :</p>
+        <ul>
+            <li><code class="language-javascript">useCallback()</code> - Mémorise une fonction pour éviter les recréations inutiles</li>
+            <li><code class="language-javascript">useMemo()</code> - Mémorise une valeur calculée pour éviter les recalculs inutiles</li>
+            <li><code class="language-javascript">useRef()</code> - Crée une référence mutable</li>
+            <li><code class="language-javascript">useLayoutEffect()</code> - Comme <code class="language-javascript">useEffect()</code>, mais exécuté avant que le navigateur ne repeigne l'écran</li>
+            <li><code class="language-javascript">useImperativeHandle()</code> - Personnalise la valeur renvoyée par <code class="language-javascript">ref</code></li>
+            <li><code class="language-javascript">useDebugValue()</code> - Affiche une étiquette pour les hooks personnalisés dans React DevTools</li>
+            <li><code class="language-javascript">useId()</code> - Génère un identifiant unique (pour lier un <code>label</code> à un <code>input</code>)</li>
+        </ul>
+        <footer>
+            <a href="https://react.dev/reference/react/hooks" target="_blank" class="info">React Hooks</a>
+        </footer>
+    </section>
 
-	<section id="custom-hooks">
-		<h3>Custom Hooks</h3>
-		<p>Il est possible d'étendre les capacités de React en créant ses propres hooks.</p>
-		<p>Par convention, le nom des customs hooks doit commencer par <code>use</code></p>
-	</section>
+    <section>
+        <h3>Autres hooks</h3>
+        <p>Hooks liés au rendu concurrent et aux actions (React 18 et 19) :</p>
+        <ul>
+            <li><code class="language-javascript">useTransition()</code> - Marque une mise à jour comme non urgente, sans bloquer l'interface</li>
+            <li><code class="language-javascript">useDeferredValue()</code> - Diffère l'affichage d'une valeur coûteuse à rendre</li>
+            <li><code class="language-javascript">useActionState()</code> - Gère le state d'une action de formulaire (résultat, chargement)</li>
+            <li><code class="language-javascript">useOptimistic()</code> - Affiche un résultat optimiste pendant une action asynchrone</li>
+            <li><code class="language-javascript">use()</code> - Lit la valeur d'une promesse ou d'un contexte (utilisable dans une condition)</li>
+        </ul>
+        <footer>
+            <a href="https://react.dev/reference/react/hooks" target="_blank" class="info">React Hooks</a>
+        </footer>
+    </section>
 
-	<section>
-		<h3>Customs Hooks</h3>
-		<pre class="line-numbers"><code class="language-javascript">function useFormInput(initialValue) {
-	const [value, setValue] = useState(initialValue);
-	return {
-		value: value,
-		onChange: event => setValue(event.target.value)
-	};
+    <section id="custom-hooks">
+        <h3>Custom Hooks</h3>
+        <p>Il est possible d'étendre les capacités de React en créant ses propres hooks.</p>
+        <p>Par convention, le nom des custom hooks doit commencer par <code>use</code>.</p>
+        <footer>
+            <a href="https://react.dev/learn/reusing-logic-with-custom-hooks" target="_blank" class="info">Reusing Logic with Custom Hooks</a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>Custom Hooks</h3>
+        <pre class="line-numbers"><code class="language-javascript">// useFormInput.js
+import { useState } from "react";
+
+export function useFormInput(initialValue) {
+    const [value, setValue] = useState(initialValue);
+    return {
+        value: value,
+        onChange: event => setValue(event.target.value)
+    };
 }</code></pre>
-		<pre class="line-numbers" data-line="4,7"><code class="language-jsx">import React, { useState } from "react";
+        <pre class="line-numbers" data-line="4,7"><code class="language-jsx">import { useFormInput } from './useFormInput';
 
 export default function Greeting(props) {
-	const firstname = useFormInput('John');
+    const firstname = useFormInput('John');
 
-	return (
-		&lt;input {...firstname}/&gt;
-	);
+    return (
+        &lt;input {...firstname}/&gt;
+    );
 }</code></pre>
-	</section>
+    </section>
 
 </section>

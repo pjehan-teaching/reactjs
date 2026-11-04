@@ -16,7 +16,7 @@
         <h3>Syntaxe</h3>
         <p>Il est possible de passer des paramètres à une fonction lorsqu'un événement est déclenché :</p>
         <pre><code class="language-jsx">&lt;button onClick={() => handleClick('param1', 'param2')}&gt;&lt;/button&gt;</code></pre>
-        <p>⚠️ Attention cependant à ne pas passer appeler la fonction directement :</p>
+        <p>⚠️ Attention cependant à ne pas appeler la fonction directement :</p>
         <pre><code class="language-jsx">&lt;button onClick={handleClick('param1', 'param2')}&gt;&lt;/button&gt; // appel immédiat de la fonction</code></pre>
         <p>Il est également possible de passer l'événement lui-même :</p>
         <pre><code class="language-jsx">&lt;button onClick={event => handleClick(event)}&gt;&lt;/button&gt;</code></pre>

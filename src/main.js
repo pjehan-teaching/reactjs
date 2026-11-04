@@ -5,7 +5,7 @@ require.context('./images', false, /\.(png|jpe?g|svg|gif)$/); // Import all imag
 
 // Add script tag to load Google Trends embed_loader.js
 const script = document.createElement('script');
-script.src = 'https://ssl.gstatic.com/trends_nrtr/3620_RC01/embed_loader.js';
+script.src = 'https://ssl.gstatic.com/trends_nrtr/4630_RC01/embed_loader.js';
 document.head.appendChild(script);
 
 document.getElementById('revealexpress').addEventListener('loaded', function (event) {

@@ -7,7 +7,7 @@
     <section>
         <h3>Data flow</h3>
         <p>La transmission des données entre les composants peut parfois être complexe.</p>
-        <p>Pour résoudre ce problème, Redux introduit un Store général qui sera en charge de dispatcher les données mises à jours aux composants les utilisant.</p>
+        <p>Pour résoudre ce problème, Redux introduit un <strong>store</strong> global qui contient le state de l'application et le transmet aux composants qui l'utilisent.</p>
         <div class="container">
             <div class="col">
                 <img src="assets/images/data-flow.gif" alt="Data flow">
@@ -19,258 +19,244 @@
     </section>
 
     <section>
-        <h3>Installation</h3>
-        <p>Pour pouvoir mettre en place Redux dans notre projet, nous allons récupérer 2 packages NPM :</p>
-        <pre><code class="language-bash">npm install --save redux react-redux</code></pre>
-    </section>
-
-    <section>
-        <h3>Actions</h3>
-        <p>Les Actions sont des informations envoyées au store sous forme d'objet JavaScript.</p>
-        <p>Nous allons créer un fichier JavaScript avec l'ensemble de nos actions :</p>
-<pre><code class="language-js">// actions.js
-
-export const DASHBOARD_ADD = 'DASHBOARD_ADD';
-export const DASHBOARD_REMOVE = 'DASHBOARD_REMOVE';
-
-export function dashboardAdd(dashboard) {
-  return {type: DASHBOARD_ADD, payload: {dashboard: dashboard}};
-}
-
-export function dashboardRemove(dashboard) {
-  return {type: DASHBOARD_REMOVE, payload: {dashboard: dashboard}};
-}</code></pre>
+        <h3>Vocabulaire</h3>
+        <ul>
+            <li><strong>Store</strong> : objet unique qui contient le state global de l'application</li>
+            <li><strong>Action</strong> : objet qui décrit un événement, par exemple <code class="language-js">{ type: 'cart/addItem', payload: product }</code></li>
+            <li><strong>Reducer</strong> : fonction pure qui calcule le nouveau state à partir du state actuel et d'une action</li>
+            <li><strong>Dispatch</strong> : envoi d'une action au store</li>
+            <li><strong>Selector</strong> : fonction qui extrait une partie du state</li>
+        </ul>
         <footer>
-            <a href="https://github.com/redux-utilities/flux-standard-action" target="_blank" class="info">Flux standard actions</a>
+            <a href="https://redux.js.org/tutorials/essentials/part-1-overview-concepts" target="_blank" class="info">Redux Overview and Concepts</a>
         </footer>
     </section>
 
     <section>
-        <h3>Reducers</h3>
-        <p>Les Reducers ont pour rôle de mettre à jour le state de l'application en fonction d'une action. Ce sont des fonctions pures prenant en entrée le state précédent et en sortie le state suivant.</p>
-        <p>Créez un fichier dashboard.js dans un dossier "reducers" :</p>
-<pre><code class="language-js">// reducers/dashboard.js
-import { DASHBOARD_ADD, DASHBOARD_REMOVE } from "../actions";
-
-const initialState = { items: [] }; // Sera accessible via state.dashboard.items
-
-function dashboard(state = initialState, action) {
-  switch (action.type) {
-    case DASHBOARD_ADD:
-      return { items: [...state.items, action.payload.dashboard] };
-    case DASHBOARD_REMOVE:
-      return { items: state.items.filter(d => d !== action.payload.dashboard) };
-    default:
-      return state
-  }
-}
-
-export default dashboard;</code></pre>
+        <h3>Redux Toolkit</h3>
+        <p><strong>Redux Toolkit</strong> (RTK) est la manière officielle d'écrire du Redux.</p>
+        <p>Il remplace l'ancienne fonction <del><code class="language-js">createStore()</code></del>, désormais dépréciée, et réduit fortement le code à écrire.</p>
+        <p>Pour l'utiliser avec React, il faut installer 2 packages :</p>
+        <pre><code class="language-bash">npm install @reduxjs/toolkit react-redux</code></pre>
+        <p>Nous allons l'utiliser pour gérer le <mark>panier du TP</mark>.</p>
+        <footer>
+            <a href="https://redux.js.org/introduction/why-rtk-is-redux-today" target="_blank" class="info">Why Redux Toolkit is How To Use Redux Today</a>
+        </footer>
     </section>
 
     <section>
-        <h3>Reducers</h3>
-        <p>Afin de pouvoir regrouper l'ensemble de nos Reducers, Redux dispose d'une fonction <code class="language-js">combineReducers()</code>.</p>
-        <p>Créez un fichier reducer.js et utilisez cette fonction pour combiner les Reducers :</p>
-<pre><code class="language-js">// reducer.js
-import { combineReducers } from 'redux';
-import dashboard from './reducers/dashboard';
+        <h3>Slice</h3>
+        <p>Un <strong>slice</strong> regroupe le state initial, les reducers et les actions d'une partie de l'application :</p>
+        <pre class="line-numbers" style="font-size: 0.48em;"><code class="language-js">// store/cartSlice.js
+import { createSlice } from '@reduxjs/toolkit';
 
-const dashboardApp = combineReducers({
-  dashboard
+const cartSlice = createSlice({
+    name: 'cart',
+    initialState: { items: [] },
+    reducers: {
+        addItem(state, action) {
+            const item = state.items.find(item => item.id === action.payload.id);
+            if (item) {
+                item.quantity++;
+            } else {
+                state.items.push({ ...action.payload, quantity: 1 });
+            }
+        },
+        removeItem(state, action) {
+            state.items = state.items.filter(item => item.id !== action.payload);
+        },
+    },
 });
 
-export default dashboardApp</code></pre>
+export const { addItem, removeItem } = cartSlice.actions;
+export default cartSlice.reducer;</code></pre>
+    </section>
+
+    <section>
+        <h3>Slice</h3>
+        <p><code class="language-js">createSlice()</code> génère automatiquement une <mark>fonction par action</mark> :</p>
+        <pre><code class="language-js">addItem(product); // { type: 'cart/addItem', payload: product }</code></pre>
+        <p>Dans les reducers d'un slice, le state <strong>semble</strong> modifié directement (<code class="language-js">push</code>, <code class="language-js">quantity++</code>).</p>
+        <p>En réalité, Redux Toolkit utilise <a href="https://immerjs.github.io/immer/" target="_blank">Immer</a> : il crée un <mark>nouveau state</mark> à partir des modifications, sans toucher à l'ancien.</p>
         <footer>
-            <a href="#" class="info" style="font-size: 0.7em;">Vous pourrez ajouter ensuite d'autres Reducers dans la fonction combineReducers()</a>
+            <a href="https://redux-toolkit.js.org/api/createSlice" target="_blank" class="info">createSlice()</a>
         </footer>
     </section>
 
     <section>
         <h3>Store</h3>
-        <p>Le Store va stocker le state global de notre application.</p>
-        <p>Il dispose d'une fonction <code class="language-js">dispatch()</code> pour déclencher une action et d'une fonction <code class="language-js">subscribe()</code> pour s'abonner à une action.</p>
-        <p>Enfin, la fonction <code class="language-js">getState()</code> permet de récupérer le state en cours.</p>
-        <p>Afin de permettre un accès général au store de notre application, react-redux dispose d'un composant <code class="language-js">&lt;Provider/&gt;</code>.</p>
-        <p>Modifiez le fichier index.js pour créer le store et le transmettre au Provider :</p>
-<pre><code class="language-jsx">import { createStore } from 'redux';
-import { Provider } from 'react-redux'
-import dashboardApp from './reducer';
+        <p>Le store est créé avec <code class="language-js">configureStore()</code>. Chaque reducer gère une partie du state :</p>
+        <pre class="line-numbers"><code class="language-js">// store/index.js
+import { configureStore } from '@reduxjs/toolkit';
+import cartReducer from './cartSlice';
 
-const store = createStore(dashboardApp);
-
-ReactDOM.render((&lt;Provider store={store}&gt;&lt;BrowserRouter&gt;&lt;App /&gt;&lt;/BrowserRouter&gt;&lt;/Provider&gt;), document.getElementById('root'));</code></pre>
-    </section>
-
-    <section>
-        <h3>Container components</h3>
-        <p>Le package react-redux permet de simplifier l'utilisation de Redux dans React.</p>
-        <p>Nous n'aurons pas besoin d'utiliser les fonctions <code class="language-js">dispatch()</code>, <code class="language-js">subscribe()</code> et <code class="language-js">getState()</code> de l'objet store.</p>
-        <p>Nous allons créer des composants "Containers" qui permettront de faire un lien automatique avec des composants "Presentational".</p>
-    </section>
-
-    <section>
-        <h3>Container components</h3>
-        <p>Nous allons maintenant diviser nos composants en 2 composants :</p>
-        <ul>
-            <li>Presentational (Dumb) : Sera en charge de la partie graphique. Ce composant ne s'occupera pas du traitement des données (chargement ou modification) et les données ne seront pas stockées dans le state du composant.</li>
-            <li>Container (Smart) : Sera en charge de la partie logique. Ce composant transmet les données (state) et les actions (dispatch) aux composants Presentational. De plus, le composant sera automatiquement rechargé lorsque le state sera modifié (subscribe).</li>
-        </ul>
-        <p>Les données et les actions seront envoyées au composant Presentational respectivement via les fonctions <code class="language-js">mapStateToProps</code> et <code class="language-js">mapDispatchToProps</code>.</p>
-    </section>
-
-    <section>
-        <h3>Container components</h3>
-        <p>Créez un dossier "containers" et créez à l'intérieur un fichier Dashboards.js :</p>
-<pre><code class="language-jsx">// containers/Dashboards.js
-import { connect } from 'react-redux'
-import { dashboardAdd, dashboardRemove } from "../actions"
-import Dashboards from '../components/Dashboards'
-
-const mapStateToProps = state => ({dashboards: state.dashboard.items})
-
-const mapDispatchToProps = dispatch => ({
-  add: (dashboard) => dispatch(dashboardAdd(dashboard)),
-  remove: (dashboard) => dispatch(dashboardRemove(dashboard))
-})
-
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps
-)(Dashboards)</code></pre>
-        <p>Nous allons maintenant utiliser le "Container component" dans le JSX.</p>
+export const store = configureStore({
+    reducer: {
+        cart: cartReducer, // accessible via state.cart
+    },
+});</code></pre>
+        <p><code class="language-js">configureStore()</code> active aussi les Redux DevTools et le middleware <strong>thunk</strong>, utilisé plus loin pour les appels d'API.</p>
         <footer>
-            <a href="#" class="info" style="font-size: 0.8em;">La fonction connect() est optimisée pour éviter les re-renders inutiles.</a>
+            <a href="https://redux-toolkit.js.org/api/configureStore" target="_blank" class="info">configureStore()</a>
         </footer>
     </section>
 
     <section>
-        <h3>Presentational component</h3>
-        <p>Nous pouvons maintenant modifier notre composant Dashboards pour faire appel au state et aux actions :</p>
-<pre><code class="language-jsx">// components/Dashboards.js
-render() {
+        <h3>Provider</h3>
+        <p>Le composant <code class="language-jsx">&lt;Provider&gt;</code> de react-redux rend le store accessible à tous les composants de l'application :</p>
+        <pre class="line-numbers" data-line="10,12"><code class="language-jsx">// main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
+import { store } from './store';
+import App from './App';
 
-    const items = this.props.dashboards.map((d, key) => (
-      &lt;article key={key}&gt;
-        &lt;button&gt;{d.title}&lt;/button&gt;
-        &lt;button onClick={(event) => this.props.remove(d)}>Remove&lt;/button&gt;
-      &lt;/article&gt;
-    ));
+createRoot(document.getElementById('root')).render(
+    &lt;StrictMode&gt;
+        &lt;Provider store={store}&gt;
+            &lt;App /&gt;
+        &lt;/Provider&gt;
+    &lt;/StrictMode&gt;
+);</code></pre>
+        <footer>
+            <a href="https://react-redux.js.org/api/provider" target="_blank" class="info">Provider</a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>Lire le state : useSelector()</h3>
+        <p>Le hook <code class="language-js">useSelector()</code> extrait une partie du state :</p>
+        <pre class="line-numbers" data-line="4"><code class="language-jsx">import { useSelector } from 'react-redux';
+
+function CartSummary() {
+    const items = useSelector(state => state.cart.items);
+
+    return &lt;p&gt;Panier : {items.length} produit(s)&lt;/p&gt;;
+}</code></pre>
+        <p>Le composant est <mark>automatiquement rendu à nouveau</mark> lorsque la valeur sélectionnée change.</p>
+        <footer>
+            <a href="https://react-redux.js.org/api/hooks#useselector" target="_blank" class="info">useSelector()</a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>Modifier le state : useDispatch()</h3>
+        <p>Le hook <code class="language-js">useDispatch()</code> retourne la fonction qui envoie une action au store :</p>
+        <pre class="line-numbers" data-line="5,11"><code class="language-jsx">import { useDispatch } from 'react-redux';
+import { addItem } from '../store/cartSlice';
+
+function ProductCard({ product }) {
+    const dispatch = useDispatch();
 
     return (
-      &lt;div&gt;
-        &lt;h2>Dashboards&lt;/h2&gt;
-        &lt;section&gt;
-          {items}
-          &lt;button onClick={(event) => this.props.add({title: 'ok'})}&gt;Add&lt;/button&gt;
-        &lt;/section&gt;
-      &lt;/div&gt;
+        &lt;article&gt;
+            &lt;h3&gt;{product.title}&lt;/h3&gt;
+            &lt;p&gt;{product.price} €&lt;/p&gt;
+            &lt;button onClick={() => dispatch(addItem(product))}&gt;Ajouter au panier&lt;/button&gt;
+        &lt;/article&gt;
     );
-  }</code></pre>
-    </section>
-
-    <section>
-        <h3>Résumé</h3>
-        <div class="container">
-            <div class="col">
-                <p>Lorsque le "Container component" est appelé, il récupère une partie du State et certaines Actions pour les transmettres au "Presentational component".</p>
-                <p>Il s'abonne également automatiquement au State pour mettre à jour le "Presentational component" si nécessaire.</p>
-            </div>
-            <div class="col">
-                <img src="assets/images/redux-step-1.png" alt="Redux step 1">
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h3>Résumé</h3>
-        <div class="container">
-            <div class="col">
-                <p>Ensuite, lorsqu'un événement est déclenchée dans le composant, une des actions passées par le Container est appelée.</p>
-            </div>
-            <div class="col">
-                <img src="assets/images/redux-step-2.png" alt="Redux step 2">
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h3>Résumé</h3>
-        <div class="container">
-            <div class="col">
-                <p>Cette action est alors passées aux Reducers. Celui qui correspond à l'action sera alors déclenchée en prenant en entrée l'action et le state actuel.</p>
-            </div>
-            <div class="col">
-                <img src="assets/images/redux-step-3.png" alt="Redux step 3">
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h3>Résumé</h3>
-        <div class="container">
-            <div class="col">
-                <p>Le Reducer modifie alors le state pour ensuite le mettre à jour.</p>
-            </div>
-            <div class="col">
-                <img src="assets/images/redux-step-4.png" alt="Redux step 4">
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h3>Résumé</h3>
-        <div class="container">
-            <div class="col">
-                <p>Une fois le state mis à jour, l'ensemble des composants abonnés sont alors automatiquement notifiés et leurs props seront alors mises à jour.</p>
-            </div>
-            <div class="col">
-                <img src="assets/images/redux-step-5.png" alt="Redux step 5">
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h3>Persistance des données</h3>
-        <p>Pour gérer la persistance des données, nous allons modifier nos actions. Nous allons commencer par créer 3 actions :</p>
-        <ul>
-            <li>DASHBOARD_ADD</li>
-            <li>DASHBOARD_ADD_SUCCESS</li>
-            <li>DASHBOARD_ADD_FAILURE</li>
-        </ul>
-        <p>Pour mettre en place cette architecture, nous allons avoir besoin de dispatcher manuellement certaines actions. Pour cela, nous allons installer le package redux-thunk :</p>
-        <pre><code class="language-bash">npm install --save redux-thunk</code></pre>
-    </section>
-
-    <section>
-        <h3>Persistance des données</h3>
-        <p>Maintenant, nous allons activer redux-thunk en l'ajoutant en tant que Middleware :</p>
-<pre><code class="language-js">// index.js
-import { createStore, applyMiddleware } from 'redux';
-import thunk from 'redux-thunk';
-
-const store = createStore(dashboardApp, applyMiddleware(thunk));</code></pre>
-    </section>
-
-    <section>
-        <h3>Persistance des données</h3>
-        <p>Enfin, nous allons pouvoir modifier nos actions pour effectuer l'enregistrement en base de données :</p>
-<pre><code class="language-js">export function dashboardAdd(dashboard) {
-  let newDashboard = new Dashboard();
-  return (dispatch) => newDashboard.save(dashboard).then(
-    d => dispatch(dashboardAddSuccess(d)),
-    error => dispatch(dashboardAddError(error))
-  )
-}
-
-export function dashboardAddSuccess(dashboard) {
-  return {type: DASHBOARD_ADD_SUCCESS, payload: {dashboard: dashboard}};
-}
-
-export function dashboardAddError(error) {
-  return {type: DASHBOARD_ADD_ERROR, payload: error, error: true};
 }</code></pre>
-        <p>Il faut également modifier les Reducers pour gérer les actions DASHBOARD_ADD_SUCCESS et DASHBOARD_ADD_ERROR.</p>
+        <footer>
+            <a href="https://react-redux.js.org/api/hooks#usedispatch" target="_blank" class="info">useDispatch()</a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>Résumé</h3>
+        <ol>
+            <li class="fragment">L'utilisateur clique sur « Ajouter au panier » : le composant <strong>dispatche</strong> l'action <code class="language-js">addItem(product)</code></li>
+            <li class="fragment">Le store transmet l'action et le state actuel au <strong>reducer</strong> du slice <code>cart</code></li>
+            <li class="fragment">Le reducer calcule le <strong>nouveau state</strong></li>
+            <li class="fragment">Les composants qui utilisent <code class="language-js">useSelector()</code> sur cette partie du state sont <strong>rendus à nouveau</strong></li>
+        </ol>
+        <p class="fragment">Les composants ne modifient <mark>jamais</mark> le state directement : ils décrivent ce qui s'est passé avec des actions.</p>
+    </section>
+
+    <section>
+        <h3>Appels d'API : createAsyncThunk()</h3>
+        <p>Un reducer doit rester une fonction pure : les appels d'API se font dans un <strong>thunk</strong>.</p>
+        <p><code class="language-js">createAsyncThunk()</code> crée un thunk qui dispatche automatiquement 3 actions : <code>pending</code>, <code>fulfilled</code> et <code>rejected</code>.</p>
+        <pre class="line-numbers" style="font-size: 0.48em;"><code class="language-js">// store/productsSlice.js
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+
+export const fetchProducts = createAsyncThunk(
+    'products/fetch',
+    async () => {
+        const response = await fetch('https://api.example.com/products');
+        if (!response.ok) {
+            throw new Error(`Erreur HTTP ${response.status}`);
+        }
+        return response.json(); // devient action.payload
+    },
+    // N'exécute pas la requête si les produits sont déjà chargés (ou en cours)
+    { condition: (arg, { getState }) => getState().products.status === 'idle' }
+);</code></pre>
+        <footer>
+            <a href="https://redux-toolkit.js.org/api/createAsyncThunk" target="_blank" class="info">createAsyncThunk()</a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>Appels d'API : createAsyncThunk()</h3>
+        <p>Le slice réagit à ces actions dans <code class="language-js">extraReducers</code> :</p>
+        <pre class="line-numbers" style="font-size: 0.48em;"><code class="language-js">const productsSlice = createSlice({
+    name: 'products',
+    initialState: { items: [], status: 'idle', error: null },
+    reducers: {},
+    extraReducers: builder => {
+        builder
+            .addCase(fetchProducts.pending, state => {
+                state.status = 'loading';
+            })
+            .addCase(fetchProducts.fulfilled, (state, action) => {
+                state.status = 'succeeded';
+                state.items = action.payload;
+            })
+            .addCase(fetchProducts.rejected, (state, action) => {
+                state.status = 'failed';
+                state.error = action.error.message;
+            });
+    },
+});
+
+export default productsSlice.reducer;</code></pre>
+        <p>Il faut ensuite ajouter <code class="language-js">products: productsReducer</code> dans <code class="language-js">configureStore()</code>.</p>
+    </section>
+
+    <section>
+        <h3>Appels d'API : createAsyncThunk()</h3>
+        <p>Le composant dispatche le thunk au chargement, puis affiche les produits selon le statut :</p>
+        <pre class="line-numbers" data-line="5-7"><code class="language-jsx">function ProductList() {
+    const dispatch = useDispatch();
+    const { items, status, error } = useSelector(state => state.products);
+
+    useEffect(() => {
+        dispatch(fetchProducts());
+    }, [dispatch]);
+
+    if (status === 'loading') return &lt;p&gt;Chargement...&lt;/p&gt;;
+    if (status === 'failed') return &lt;p&gt;Erreur : {error}&lt;/p&gt;;
+    return items.map(product => &lt;ProductCard key={product.id} product={product} /&gt;);
+}</code></pre>
+        <p>Grâce à l'option <code class="language-js">condition</code>, le double appel de l'effet en StrictMode ne déclenche qu'une seule requête.</p>
+        <footer>
+            <a href="https://redux.js.org/tutorials/essentials/part-5-async-logic" target="_blank" class="info">Async Logic and Data Fetching</a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>Exercice - Panier avec Redux</h3>
+        <p>Nous allons remplacer la gestion du state du TP panier par Redux Toolkit.</p>
+        <div class="instructions">
+            <ol>
+                <li>Installer <code>@reduxjs/toolkit</code> et <code>react-redux</code></li>
+                <li>Créer le slice <code>cart</code> avec les actions <code>addItem</code> et <code>removeItem</code></li>
+                <li>Créer le store et l'injecter avec <code class="language-jsx">&lt;Provider&gt;</code></li>
+                <li>Remplacer les props et callbacks du panier par <code class="language-js">useSelector()</code> et <code class="language-js">useDispatch()</code></li>
+                <li>Charger les produits avec <code class="language-js">createAsyncThunk()</code></li>
+                <li>Bonus : décrémenter le stock d'un produit lorsqu'il est ajouté au panier</li>
+            </ol>
+        </div>
     </section>
 
 </section>

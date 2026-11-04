@@ -1,10 +1,8 @@
 <section id="rappels">
 
-
     <section>
         <h2>Rappels JavaScript</h2>
     </section>
-
 
     <section>
         <h3>Caractéristiques générales</h3>
@@ -16,17 +14,17 @@
         </ul>
     </section>
 
-   <section>
+    <section>
         <h3>ECMAScript 2015 (ES6)</h3>
         <ul>
             <li>Déclaration de variables locales avec <code>let</code></li>
             <li>Déclaration de constantes avec <code>const</code></li>
             <li>Valeurs par défaut dans les paramètres des fonctions</li>
-            <li>Syntaxe simplifiée pour la création de fonctions anonymes (Fonction flechée)</li>
-            <li>Spread operator</li>
+            <li>Syntaxe simplifiée pour la création de fonctions anonymes (fonction fléchée)</li>
+            <li>Template literals, spread operator et destructuring</li>
             <li>Création de classes</li>
             <li>Gestion de modules</li>
-            <li>Promises</li>
+            <li>Promises (et <code>async</code> / <code>await</code> depuis ES2017)</li>
         </ul>
         <footer>
             <a href="http://es6-features.org" class="info" target="_blank">Nouveautés ES6</a>
@@ -34,8 +32,8 @@
     </section>
 
     <section>
-        <h3>Fonction flechée</h3>
-        <p>La fonction flechée permet de simplifier l'écriture d'une fonction anonyme et permet également de ne <strong>pas changer de contexte</strong>.</p>
+        <h3>Fonction fléchée</h3>
+        <p>La fonction fléchée permet de simplifier l'écriture d'une fonction anonyme et permet également de ne <strong>pas changer de contexte</strong>.</p>
 
         <pre><code class="language-javascript">var map = {
     name: 'Google Map',
@@ -54,13 +52,39 @@
         this.markers.forEach(m => console.log(this.name, m.lat, m.lng) );
     }
 };</code></pre>
+        <footer>
+            <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions" class="info" target="_blank">Fonctions fléchées</a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>Template literals</h3>
+        <p>Les <strong>template literals</strong> s'écrivent entre accents graves et permettent d'insérer des expressions avec <code>${…}</code> :</p>
+        <pre><code class="language-javascript">const name = 'John';
+const message = `Bonjour ${name}, vous avez ${2 + 1} messages`;</code></pre>
+        <p>Ils peuvent également s'étendre sur plusieurs lignes :</p>
+        <pre><code class="language-javascript">const html = `
+    &lt;h1&gt;${title}&lt;/h1&gt;
+    &lt;p&gt;${content}&lt;/p&gt;
+`;</code></pre>
+        <footer>
+            <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Template_literals" class="info" target="_blank">Template literals</a>
+        </footer>
     </section>
 
     <section>
         <h3>Spread operator</h3>
-        <p>Le spread operator "..." permet de décomposer un tableau ou une chaine de caractères.</p>
-        <pre><code class="language-javascript">let colors = ['red', 'orange', 'yellow']
-let rainbow = ['green', 'blue', 'pink', ...colors]</code></pre>
+        <p>Le spread operator <code>...</code> permet de décomposer un tableau, une chaîne de caractères ou un objet.</p>
+        <p>Avec un tableau :</p>
+        <pre><code class="language-javascript">const colors = ['red', 'orange', 'yellow'];
+const rainbow = ['green', 'blue', 'pink', ...colors];</code></pre>
+        <p>Avec un objet, on obtient une <mark>copie</mark> dont on peut remplacer certaines propriétés :</p>
+        <pre><code class="language-javascript">const user = { firstname: 'John', lastname: 'Doe' };
+const updatedUser = { ...user, firstname: 'Jane' };
+// { firstname: 'Jane', lastname: 'Doe' }</code></pre>
+        <footer>
+            <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax" class="info" target="_blank">Spread syntax</a>
+        </footer>
     </section>
 
     <section>
@@ -76,9 +100,23 @@ let lng = obj.lng;</code></pre>
     </section>
 
     <section>
+        <h3>Tableaux : map et filter</h3>
+        <p><code>map()</code> crée un <mark>nouveau tableau</mark> en transformant chaque élément :</p>
+        <pre><code class="language-javascript">const prices = [10, 20, 30];
+const pricesWithTax = prices.map(price => price * 1.2); // [12, 24, 36]</code></pre>
+        <p><code>filter()</code> crée un <mark>nouveau tableau</mark> avec les éléments qui respectent une condition :</p>
+        <pre><code class="language-javascript">const products = [{ name: 'Clavier', stock: 3 }, { name: 'Souris', stock: 0 }];
+const available = products.filter(product => product.stock > 0);</code></pre>
+        <p>Le tableau d'origine n'est pas modifié : ces méthodes sont très utilisées avec React.</p>
+        <footer>
+            <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/map" class="info" target="_blank">Array.prototype.map()</a>
+        </footer>
+    </section>
+
+    <section>
         <h3>Classes</h3>
         <p>Il est maintenant possible de déclarer des classes avec une syntaxe Orientée Objet.</p>
-        <pre><code class="language-javascript">class Map {
+        <pre><code class="language-javascript">class MapView {
     constructor() {
         this.markers = [{ lat: 48.112206, lng: -1.682941 }, { lat: 48.112094, lng: -1.677261 }];
     }
@@ -87,7 +125,7 @@ let lng = obj.lng;</code></pre>
     }
 }</code></pre>
         <footer>
-            <a href="#" class="info" target="_blank">Supporte l'héritage avec le mot clé <code>extends</code></a>
+            <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Classes/extends" class="info" target="_blank">Supporte l'héritage avec le mot clé <code>extends</code></a>
         </footer>
     </section>
 
@@ -95,19 +133,19 @@ let lng = obj.lng;</code></pre>
         <h3>Gestion de modules</h3>
         <p>L'import / export de module est maintenant disponible nativement.</p>
         <pre><code class="language-javascript">// lib/map.js
-export class Map { ... }
+export class MapView { ... }
 export class Marker { ... }
 
 // app.js
-import { Map, Marker } from 'lib/map'</code></pre>
+import { MapView, Marker } from './lib/map.js'</code></pre>
         <footer>
-            <a href="#" class="info" target="_blank"><code>export default</code> permet de définir un élément par défaut</a>
+            <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/export" class="info" target="_blank"><code>export default</code> permet de définir un élément par défaut</a>
         </footer>
     </section>
 
     <section>
         <h3>Promises</h3>
-        <p>Les promesses permettent de gérer l'éxécution de code asynchrone.</p>
+        <p>Les promesses permettent de gérer l'exécution de code asynchrone.</p>
         <pre><code class="language-javascript">function timer() {
     return new Promise(function(resolve, reject) {
         setTimeout(() => resolve('ok'), 100);
@@ -116,7 +154,25 @@ import { Map, Marker } from 'lib/map'</code></pre>
 
 timer().then(msg => console.log(msg));</code></pre>
         <footer>
-            <a href="#" class="info" target="_blank"><code>catch</code> permet de récupérer le cas de <code>reject</code></a>
+            <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch" class="info" target="_blank"><code>catch</code> permet de récupérer le cas de <code>reject</code></a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>async / await</h3>
+        <p>Les mots clés <code>async</code> et <code>await</code> permettent d'écrire du code asynchrone comme du code synchrone :</p>
+        <pre><code class="language-javascript">async function loadProducts() {
+    try {
+        const response = await fetch('https://api.example.com/products');
+        const products = await response.json();
+        console.log(products);
+    } catch (error) {
+        console.error(error);
+    }
+}</code></pre>
+        <p>Une fonction <code>async</code> retourne <mark>toujours une promesse</mark>.</p>
+        <footer>
+            <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function" class="info" target="_blank">async function</a>
         </footer>
     </section>
 

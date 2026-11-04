@@ -62,7 +62,7 @@ function App() {
         <ul>
             <li>
                 Les attributs sont écrits en camelCase :<br>
-                <code class="language-jsx">&lt;div className="title"&gt;&lt;/div&gt;</code>
+                <code class="language-jsx">&lt;button onClick={handleClick} tabIndex={0}&gt;&lt;/button&gt;</code>
             </li>
             <li>
                 Les éléments doivent être fermés :<br>
@@ -98,13 +98,13 @@ function App() {
     &lt;/&gt;
 )</code></pre>
         <footer>
-            <a href="https://react.dev/reference/react/Fragment" target="_blank">Fragment</a>
+            <a href="https://react.dev/reference/react/Fragment" target="_blank" class="info">Fragment</a>
         </footer>
     </section>
 
     <section>
         <h3>JSX - JSX vs Plain JavaScript</h3>
-        <p>Lors de la compilation, Babel convertit le code JSX en code JavaScript.</p>
+        <p>Lors de la compilation, un outil (Babel, SWC, Oxc… selon l'outil de build) convertit le code JSX en code JavaScript.</p>
         <p>Ainsi, les deux exemples ci-dessous produiront le même résultat :</p>
         <article class="container">
             <div class="col">
@@ -115,25 +115,27 @@ function App() {
 )</code></pre>
             </div>
             <div class="col">
-<pre class="line-numbers"><code class="language-javascript">return React.createElement(
-    'h1',
-    {className: 'hello'},
-    'Hello, world!'
-)</code></pre>
+<pre class="line-numbers"><code class="language-javascript">import { jsx } from 'react/jsx-runtime';
+
+return jsx('h1', {
+    className: 'hello',
+    children: 'Hello world!'
+});</code></pre>
             </div>
         </article>
+        <p>L'import de <code>jsx()</code> est ajouté automatiquement : il n'est plus nécessaire d'importer React dans chaque fichier.</p>
         <p>À partir de ces éléments, React peut ensuite générer le DOM correspondant.</p>
         <footer>
-            <a href="#" class="warning">Les attributs sont écrit en camelCase !</a>
+            <a href="https://react.dev/learn/writing-markup-with-jsx" class="warning" target="_blank">Les attributs sont écrits en camelCase !</a>
         </footer>
     </section>
 
     <section>
         <h3>JSX - Variables JavaScript</h3>
         <p>Du code JavaScript peut être inclus dans du code JSX en utilisant des accolades :</p>
-<pre class="line-numbers"><code class="language-jsx">render(){
+<pre class="line-numbers"><code class="language-jsx">function App() {
     const username = 'John';
-    return(
+    return (
         &lt;div className="App"&gt;
             &lt;h1&gt;Hello, {username}!&lt;/h1&gt;
         &lt;/div&gt;
@@ -144,15 +146,19 @@ function App() {
     <section>
         <h3>JSX - Expressions JavaScript</h3>
         <p>Il est également possible d'afficher des listes :</p>
-<pre class="line-numbers"><code class="language-jsx">const items = [1, 2, 3].map((val, key) => &lt;li key={key}&gt;{val}&lt;/li&gt;);
-return(
+<pre class="line-numbers"><code class="language-jsx">const products = [
+    { id: 12, name: 'Clavier' },
+    { id: 27, name: 'Souris' },
+];
+const items = products.map(product => &lt;li key={product.id}&gt;{product.name}&lt;/li&gt;);
+return (
     &lt;div className="App"&gt;
         &lt;ul&gt;
             {items}
         &lt;/ul&gt;
     &lt;/div&gt;
 );</code></pre>
-        <p>Il est nécessaire d'utiliser une <strong>key</strong> pour que React puisse identifier spécifiquement un élément. Si l'attribut <code>key</code> n'est pas renseigné, vous verrez alors l'erreur suivante apparaitre dans la console du navigateur :</p>
+        <p>Il est nécessaire d'utiliser une <strong>key</strong> unique et stable (un identifiant plutôt que l'index) pour que React puisse identifier chaque élément. Si l'attribut <code>key</code> n'est pas renseigné, l'erreur suivante apparaît dans la console du navigateur :</p>
         <div class="console-error">Warning: Each child in a list should have a unique "key" prop.</div>
         <footer>
             <a href="https://react.dev/learn/rendering-lists" class="info" target="_blank">React listes et clés</a>
@@ -162,12 +168,13 @@ return(
     <section>
         <h3>JSX - Attributs</h3>
         <p>Les attributs peuvent également contenir du code JavaScript :</p>
-<pre class="line-numbers"><code class="language-jsx">const theme = 'dark';
-return(
-    &lt;div className={theme}&gt; // sans les guillemets !!
-        &lt;h1&gt; Hello, {username}! &lt;/h1&gt;
+<pre class="line-numbers" data-line="3"><code class="language-jsx">const theme = 'dark';
+return (
+    &lt;div className={theme}&gt;
+        &lt;h1&gt;Hello, {username}!&lt;/h1&gt;
     &lt;/div&gt;
 );</code></pre>
+        <p>⚠️ Les accolades remplacent les guillemets : <code class="language-jsx">className={theme}</code> et non <code class="language-jsx">className="{theme}"</code>.</p>
     </section>
 
     <section id="props">
@@ -240,7 +247,7 @@ return(
         <h3>Les Hooks</h3>
         <p>Les <mark>hooks</mark> sont des fonctions qui permettent d'ajouter des fonctionnalités à un composant.</p>
         <p>Dans les exemples précédents, nous avons utilisé les hooks <code class="language-js">useState()</code> et <code class="language-js">useEffect()</code>.</p>
-        <p><code class="language-js">useState()</code> nous permet de déclarer un state dans un composant tandis que <code class="language-js">useEffect()</code> nous permet d'effectuer des actions à chaque rendu du composant.</p>
+        <p><code class="language-js">useState()</code> nous permet de déclarer un state dans un composant tandis que <code class="language-js">useEffect()</code> nous permet d'exécuter du code après le rendu du composant, selon ses dépendances.</p>
     </section>
 
 </section>

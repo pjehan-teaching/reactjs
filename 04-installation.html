@@ -14,12 +14,14 @@
 
     <section>
         <h3><del>create-react-app</del></h3>
-        <p>La commande <code>create-react-app</code> n'est plus recommandée pour créer un projet React.</p>
+        <p>La commande <code>create-react-app</code> est <mark>officiellement dépréciée</mark> depuis février 2025.</p>
         <p>
-            Elle n'est plus documentée dans la doc officielle et il est maintenant recommandé d'utiliser React avec un
-            framework tel que <a href="https://nextjs.org/" target="_blank">Next.js</a>
-            ou <a href="https://remix.run/" target="_blank">Remix</a>.
+            Il est recommandé de créer un projet avec un framework tel que <a href="https://nextjs.org/" target="_blank">Next.js</a>
+            ou <a href="https://reactrouter.com/" target="_blank">React Router (ex-Remix)</a>, ou avec un outil de build comme Vite.
         </p>
+        <footer>
+            <a href="https://react.dev/blog/2025/02/14/sunsetting-create-react-app" class="info" target="_blank">Sunsetting Create React App</a>
+        </footer>
     </section>
 
     <section>
@@ -29,9 +31,13 @@
             Il peut être utilisé pour créer des applications React.
         </p>
         <p>Pour créer un projet avec Vite, il suffit de lancer la commande suivante :</p>
-        <pre class="language-bash"><code>npm create vite@latest</code></pre>
-        <p>Il faut ensuite sélectionner l'option <mark>React</mark> puis <mark>JavaScript + SWC</mark></p>
+        <pre><code class="language-bash">npm create vite@latest</code></pre>
+        <p>Il faut ensuite sélectionner le framework <mark>React</mark> puis la variante <mark>JavaScript</mark>.</p>
+        <p>La variante <mark>JavaScript + React Compiler</mark> active en plus le compilateur de React.</p>
         <p>L'utilisation de TypeScript serait également intéressante, mais cela nécessite l'apprentissage de ce langage.</p>
+        <footer>
+            <a href="https://vite.dev/guide/" class="info" target="_blank">Vite - Getting Started</a>
+        </footer>
     </section>
 
     <section>
@@ -40,10 +46,10 @@
             Une fois le projet créé, il suffit de se rendre dans le dossier du projet et de lancer la commande suivante
             pour installer les dépendances :
         </p>
-        <pre class="language-bash"><code>npm install</code></pre>
+        <pre><code class="language-bash">npm install</code></pre>
         <p>Ensuite, pour démarrer le serveur de développement, il suffit de lancer la commande suivante :</p>
-        <pre class="language-bash"><code>npm run dev</code></pre>
-        <p>Vite inclus un système HMR (Hot Module Replacement) qui permet de voir les changements en temps réel.</p>
+        <pre><code class="language-bash">npm run dev</code></pre>
+        <p>Vite inclut un système HMR (Hot Module Replacement) qui permet de voir les changements en temps réel.</p>
     </section>
 
 </section>
