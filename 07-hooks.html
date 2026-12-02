@@ -347,8 +347,6 @@ function App() {
         <h3>Autres hooks</h3>
         <p>Il existe d'autres hooks qui permettent de gérer des fonctionnalités spécifiques :</p>
         <ul>
-            <li><code class="language-javascript">useCallback()</code> - Mémorise une fonction pour éviter les recréations inutiles</li>
-            <li><code class="language-javascript">useMemo()</code> - Mémorise une valeur calculée pour éviter les recalculs inutiles</li>
             <li><code class="language-javascript">useRef()</code> - Crée une référence mutable</li>
             <li><code class="language-javascript">useLayoutEffect()</code> - Comme <code class="language-javascript">useEffect()</code>, mais exécuté avant que le navigateur ne repeigne l'écran</li>
             <li><code class="language-javascript">useImperativeHandle()</code> - Personnalise la valeur renvoyée par <code class="language-javascript">ref</code></li>
@@ -357,6 +355,19 @@ function App() {
         </ul>
         <footer>
             <a href="https://react.dev/reference/react/hooks" target="_blank" class="info">React Hooks</a>
+        </footer>
+    </section>
+
+    <section>
+        <h3>Autres hooks</h3>
+        <p>Hooks de <strong>mémoïsation</strong> :</p>
+        <ul>
+            <li><code class="language-javascript">useCallback()</code> - Mémorise une fonction pour éviter les recréations inutiles</li>
+            <li><code class="language-javascript">useMemo()</code> - Mémorise une valeur calculée pour éviter les recalculs inutiles</li>
+        </ul>
+        <p><mark>Ces hooks ne sont plus nécessaires avec le React Compiler</mark>, qui mémorise automatiquement les fonctions et les valeurs.</p>
+        <footer>
+            <a href="https://react.dev/learn/react-compiler" target="_blank" class="info">React Compiler</a>
         </footer>
     </section>
 

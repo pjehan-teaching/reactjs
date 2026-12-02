@@ -3,7 +3,8 @@ module.exports = {
   stylesheets: [],
   javascripts: ['assets/js/script.js'],
   revealjs: {
-    width: '100%',
-    height: '100%'
+    width: 1280,
+    maxScale: 0.9,
+    margin: 0.1,
   }
 };

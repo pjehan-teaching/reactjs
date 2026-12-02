@@ -17,10 +17,10 @@
             padding: 0;
         }
         // reveal.js makes <code> scrollable, which clips the Prism line numbers placed on its left:
-        // the <pre> scrolls instead (Prism sets overflow: auto on it). Slides are as tall as the window
-        // (height: 100% in slideshow.config.js): the limit follows it instead of reveal.js' fixed 400px
+        // the <pre> scrolls instead (Prism sets overflow: auto on it). The limit is in slide pixels
+        // (fixed 1280x700 canvas in slideshow.config.js), not in vh, since the canvas is scaled
         &.line-numbers {
-            max-height: 70vh;
+            max-height: 480px;
             > code {
                 overflow: visible;
                 max-height: none;
@@ -30,19 +30,6 @@
 
     .console-error {
         margin-bottom: 0.5em;
-    }
-
-    .slides {
-        & > section {
-            & > section {
-                width: 60%;
-                left: 20%;
-                &.fullwidth {
-                    width: 95%;
-                    left: 5%;
-                }
-            }
-        }
     }
 
 }
